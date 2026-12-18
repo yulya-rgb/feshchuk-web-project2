@@ -22,4 +22,29 @@ class CountryController extends Controller
             ]
         );
     }
+
+    // display new Country form
+    public function create(): View
+    {
+        return view(
+            'country.form',
+            [
+                'title' => 'Add new country'
+            ]
+        );
+    }
+
+    // create new Country
+    public function put(Request $request): RedirectResponse
+    {
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $country = new Country();
+        $country->name = $validatedData['name'];
+        $country->save();
+
+        return redirect('/countries');
+    }
 }

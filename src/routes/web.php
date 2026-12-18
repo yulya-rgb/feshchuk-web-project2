@@ -7,3 +7,5 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index']);
 
 Route::get('/countries', [CountryController::class, 'list']);
+Route::get('/countries/create', [CountryController::class, 'create']);
+Route::post('/countries/put', [CountryController::class, 'put']);

@@ -33,4 +33,6 @@
 
     @endif
 
+    <a href="/countries/create" class="btn btn-primary">Add new</a>
+
 @endsection
