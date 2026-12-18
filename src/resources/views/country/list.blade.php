@@ -20,7 +20,10 @@
             <tr>
                 <td>{{ $country->id }}</td>
                 <td>{{ $country->name }}</td>
-                <td>Edit / Delete</td>
+                <td>
+                    <a href="/countries/update/{{ $country->id }}" class="btn btn-outline-primary btn-sm">Edit</a>
+                    / Delete
+                </td>
             </tr>
             @endforeach
 

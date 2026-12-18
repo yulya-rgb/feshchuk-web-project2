@@ -29,7 +29,8 @@ class CountryController extends Controller
         return view(
             'country.form',
             [
-                'title' => 'Add new country'
+                'title' => 'Add new country',
+                'country' => new Country(),
             ]
         );
     }
@@ -42,6 +43,31 @@ class CountryController extends Controller
         ]);
 
         $country = new Country();
+        $country->name = $validatedData['name'];
+        $country->save();
+
+        return redirect('/countries');
+    }
+
+    // display Country editing form
+    public function update(Country $country): View
+    {
+        return view(
+            'country.form',
+            [
+                'title' => 'Edit country',
+                'country' => $country,
+            ]
+        );
+    }
+
+    // update existing Country data
+    public function patch(Country $country, Request $request): RedirectResponse
+    {
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
         $country->name = $validatedData['name'];
         $country->save();
 
