@@ -22,7 +22,11 @@
                 <td>{{ $country->name }}</td>
                 <td>
                     <a href="/countries/update/{{ $country->id }}" class="btn btn-outline-primary btn-sm">Edit</a>
-                    / Delete
+                    /
+                    <form action="/countries/delete/{{ $country->id }}" method="post" class="deletion-form d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                    </form>
                 </td>
             </tr>
             @endforeach

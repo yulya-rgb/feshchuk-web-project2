@@ -73,4 +73,13 @@ class CountryController extends Controller
 
         return redirect('/countries');
     }
+
+    // delete Country
+    public function delete(Country $country): RedirectResponse
+    {
+        // this is a good place to check if country has related Drink items and if so, prevent deletion
+
+        $country->delete();
+        return redirect('/countries');
+    }
 }

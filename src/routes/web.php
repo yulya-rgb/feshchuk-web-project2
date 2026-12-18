@@ -11,3 +11,4 @@ Route::get('/countries/create', [CountryController::class, 'create']);
 Route::post('/countries/put', [CountryController::class, 'put']);
 Route::get('/countries/update/{country}', [CountryController::class, 'update']);
 Route::post('/countries/patch/{country}', [CountryController::class, 'patch']);
+Route::post('/countries/delete/{country}', [CountryController::class, 'delete']);
