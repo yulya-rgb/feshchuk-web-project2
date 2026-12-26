@@ -9,7 +9,9 @@
 
     <form
         method="post"
-        action="{{ $drink->exists ? '/drinks/patch/' . $drink->id : '/drinks/put' }}">
+        action="{{ $drink->exists ? '/drinks/patch/' . $drink->id : '/drinks/put' }}"
+        enctype="multipart/form-data"
+    >
         @csrf
 
         <div class="mb-3">
@@ -86,7 +88,25 @@
             @enderror
         </div>
 
-        {{-- image --}}
+        <div class="mb-3">
+            <label for="drink-image" class="form-label">Image</label>
+            @if ($drink->image)
+                <img
+                    src="{{ asset('images/' . $drink->image) }}"
+                    class="img-fluid img-thumbnail d-block mb-2"
+                    alt="{{ $drink->name }}"
+                >
+            @endif
+            <input
+                type="file" accept="image/png, image/webp, image/jpeg"
+                id="drink-image"
+                name="image"
+                class="form-control @error('image') is-invalid @enderror"
+            >
+            @error('image')
+                <p class="invalid-feedback">{{ $errors->first('image') }}</p>
+            @enderror
+        </div>
 
         <div class="mb-3">
             <div class="form-check">

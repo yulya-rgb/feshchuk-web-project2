@@ -68,6 +68,19 @@ class DrinkController extends Controller implements HasMiddleware
         $drink->price = $validatedData['price'];
         $drink->year = $validatedData['year'];
         $drink->display = (bool) ($validatedData['display'] ?? false);
+
+        if ($request->hasFile('image')) {
+            // here you can add code that deletes old image file when new one is uploaded
+            $uploadedFile = $request->file('image');
+            $extension = $uploadedFile->clientExtension();
+            $name = uniqid();
+            $drink->image = $uploadedFile->storePubliclyAs(
+                '/',
+                $name . '.' . $extension,
+                'uploads'
+            );
+        }
+
         $drink->save();
 
         return redirect('/drinks');
@@ -107,6 +120,19 @@ class DrinkController extends Controller implements HasMiddleware
         $drink->price = $validatedData['price'];
         $drink->year = $validatedData['year'];
         $drink->display = (bool) ($validatedData['display'] ?? false);
+
+        if ($request->hasFile('image')) {
+            // here you can add code that deletes old image file when new one is uploaded
+            $uploadedFile = $request->file('image');
+            $extension = $uploadedFile->clientExtension();
+            $name = uniqid();
+            $drink->image = $uploadedFile->storePubliclyAs(
+                '/',
+                $name . '.' . $extension,
+                'uploads'
+            );
+        }
+
         $drink->save();
 
         return redirect('/drinks/update/' . $drink->id);
@@ -115,7 +141,10 @@ class DrinkController extends Controller implements HasMiddleware
     // delete Drink
     public function delete(Drink $drink): RedirectResponse
     {
-        // delete the image file too
+        if ($drink->image) {
+            unlink(getcwd() . '/images/' . $drink->image);
+        }
+
         $drink->delete();
 
         return redirect('/drinks');
