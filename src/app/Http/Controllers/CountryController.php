@@ -5,10 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Country;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\View\View;
 
-class CountryController extends Controller
+class CountryController extends Controller implements HasMiddleware
 {
+    /**
+     * Get the middleware that should be assigned to the controller.
+     */
+    public static function middleware(): array
+    {
+        return [
+            'auth',
+        ];
+    }
+
     // display all Countries
     public function list(): View
     {
@@ -78,8 +89,8 @@ class CountryController extends Controller
     public function delete(Country $country): RedirectResponse
     {
         // this is a good place to check if country has related Drink items and if so, prevent deletion
-
         $country->delete();
+
         return redirect('/countries');
     }
 }

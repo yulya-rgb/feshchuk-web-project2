@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <title>Project 2 - {{ $title }}</title>
@@ -13,25 +12,30 @@
         crossorigin="anonymous"
     >
 </head>
-
 <body>
-
     <nav class="navbar navbar-expand-md bg-primary mb-3" data-bs-theme="dark">
         <div class="container">
             <span class="navbar-brand mb-0 h1">Coffee Menu</span>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
                         <a class="nav-link" href="/">Home</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/countries">Countries</a>
-                    </li>
+                    @if(Auth::check())
+                        <li class="nav-item">
+                            <a class="nav-link" href="/countries">Countries</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/logout">Log out</a>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">Authenticate</a>
+                        </li>
+                    @endif
                 </ul>
             </div>
         </div>
@@ -40,9 +44,7 @@
     <main class="container">
         <div class="row">
             <div class="col">
-
                 @yield('content')
-
             </div>
         </div>
     </main>
@@ -58,7 +60,5 @@
     </footer>
 
     <script src="/js/admin.js"></script>
-
 </body>
-
 </html>
