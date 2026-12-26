@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DrinkRequest;
+use App\Models\Category;
 use App\Models\Country;
 use App\Models\Drink;
 use Illuminate\Http\RedirectResponse;
@@ -37,6 +38,7 @@ class DrinkController extends Controller implements HasMiddleware
     public function create(): View
     {
         $countries = Country::orderBy('name', 'asc')->get();
+        $categories = Category::orderBy('name', 'asc')->get();
 
         return view(
             'drink.form',
@@ -44,6 +46,7 @@ class DrinkController extends Controller implements HasMiddleware
                 'title' => 'Add new drink',
                 'drink' => new Drink(),
                 'countries' => $countries,
+                'categories' => $categories,
             ]
         );
     }
@@ -84,6 +87,7 @@ class DrinkController extends Controller implements HasMiddleware
     public function update(Drink $drink): View
     {
         $countries = Country::orderBy('name', 'asc')->get();
+        $categories = Category::orderBy('name', 'asc')->get();
 
         return view(
             'drink.form',
@@ -91,6 +95,7 @@ class DrinkController extends Controller implements HasMiddleware
                 'title' => 'Edit drink',
                 'drink' => $drink,
                 'countries' => $countries,
+                'categories' => $categories,
             ]
         );
     }

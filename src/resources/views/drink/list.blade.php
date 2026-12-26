@@ -10,6 +10,7 @@
                     <th>ID</th>
                     <th>Name</th>
                     <th>Country</th>
+                    <th>Category</th>
                     <th>Year</th>
                     <th>Price</th>
                     <th>Published</th>
@@ -22,6 +23,7 @@
                         <td>{{ $drink->id }}</td>
                         <td>{{ $drink->name }}</td>
                         <td>{{ $drink->country->name }}</td>
+                        <td>{{ $drink->category->name ?? '' }}</td>
                         <td>{{ $drink->year }}</td>
                         <td>&euro; {{ number_format($drink->price, 2, '.') }}</td>
                         <td>{!! $drink->display ? '&#x2714;' : '&#x274C;' !!}</td>

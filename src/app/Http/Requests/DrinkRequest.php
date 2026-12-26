@@ -22,6 +22,7 @@ class DrinkRequest extends FormRequest
         return [
             'name' => 'required|min:3|max:256',
             'country_id' => 'required',
+            'category_id' => 'required',
             'description' => 'nullable',
             'price' => 'nullable|numeric',
             'year' => 'numeric',

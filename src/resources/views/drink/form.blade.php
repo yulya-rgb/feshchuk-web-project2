@@ -49,6 +49,26 @@
         </div>
 
         <div class="mb-3">
+            <label for="drink-category" class="form-label">Category</label>
+            <select
+                id="drink-category"
+                name="category_id"
+                class="form-select @error('category_id') is-invalid @enderror"
+            >
+                <option value="">Choose the category!</option>
+                @foreach($categories as $category)
+                    <option
+                        value="{{ $category->id }}"
+                        @if ($category->id == old('category_id', $drink->category->id ?? false)) selected @endif
+                    >{{ $category->name }}</option>
+                @endforeach
+            </select>
+            @error('category_id')
+                <p class="invalid-feedback">{{ $errors->first('category_id') }}</p>
+            @enderror
+        </div>
+
+        <div class="mb-3">
             <label for="drink-description" class="form-label">Description</label>
             <textarea
                 id="drink-description"
