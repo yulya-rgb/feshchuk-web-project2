@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DrinkRequest;
 use App\Models\Country;
 use App\Models\Drink;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\View\View;
 
@@ -48,25 +48,12 @@ class DrinkController extends Controller implements HasMiddleware
         );
     }
 
-    // create new Drink entry
-    public function put(Request $request): RedirectResponse
+    // validate and save Drink data
+    private function saveDrinkData(Drink $drink, DrinkRequest $request): void
     {
-        $validatedData = $request->validate([
-            'name' => 'required|min:3|max:256',
-            'country_id' => 'required',
-            'description' => 'nullable',
-            'price' => 'nullable|numeric',
-            'year' => 'numeric',
-            'image' => 'nullable|image',
-            'display' => 'nullable',
-        ]);
+        $validatedData = $request->validated();
 
-        $drink = new Drink();
-        $drink->name = $validatedData['name'];
-        $drink->country_id = $validatedData['country_id'];
-        $drink->description = $validatedData['description'];
-        $drink->price = $validatedData['price'];
-        $drink->year = $validatedData['year'];
+        $drink->fill($validatedData);
         $drink->display = (bool) ($validatedData['display'] ?? false);
 
         if ($request->hasFile('image')) {
@@ -82,6 +69,13 @@ class DrinkController extends Controller implements HasMiddleware
         }
 
         $drink->save();
+    }
+
+    // create new Drink entry
+    public function put(DrinkRequest $request): RedirectResponse
+    {
+        $drink = new Drink();
+        $this->saveDrinkData($drink, $request);
 
         return redirect('/drinks');
     }
@@ -102,38 +96,9 @@ class DrinkController extends Controller implements HasMiddleware
     }
 
     // update Drink data
-    public function patch(Drink $drink, Request $request): RedirectResponse
+    public function patch(Drink $drink, DrinkRequest $request): RedirectResponse
     {
-        $validatedData = $request->validate([
-            'name' => 'required|min:3|max:256',
-            'country_id' => 'required',
-            'description' => 'nullable',
-            'price' => 'nullable|numeric',
-            'year' => 'numeric',
-            'image' => 'nullable|image',
-            'display' => 'nullable',
-        ]);
-
-        $drink->name = $validatedData['name'];
-        $drink->country_id = $validatedData['country_id'];
-        $drink->description = $validatedData['description'];
-        $drink->price = $validatedData['price'];
-        $drink->year = $validatedData['year'];
-        $drink->display = (bool) ($validatedData['display'] ?? false);
-
-        if ($request->hasFile('image')) {
-            // here you can add code that deletes old image file when new one is uploaded
-            $uploadedFile = $request->file('image');
-            $extension = $uploadedFile->clientExtension();
-            $name = uniqid();
-            $drink->image = $uploadedFile->storePubliclyAs(
-                '/',
-                $name . '.' . $extension,
-                'uploads'
-            );
-        }
-
-        $drink->save();
+        $this->saveDrinkData($drink, $request);
 
         return redirect('/drinks/update/' . $drink->id);
     }
