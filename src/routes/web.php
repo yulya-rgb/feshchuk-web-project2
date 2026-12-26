@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CountryController;
+use App\Http\Controllers\DrinkController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,14 @@ Route::post('/countries/put', [CountryController::class, 'put']);
 Route::get('/countries/update/{country}', [CountryController::class, 'update']);
 Route::post('/countries/patch/{country}', [CountryController::class, 'patch']);
 Route::post('/countries/delete/{country}', [CountryController::class, 'delete']);
+
+// Drink routes
+Route::get('/drinks', [DrinkController::class, 'list']);
+Route::get('/drinks/create', [DrinkController::class, 'create']);
+Route::post('/drinks/put', [DrinkController::class, 'put']);
+Route::get('/drinks/update/{drink}', [DrinkController::class, 'update']);
+Route::post('/drinks/patch/{drink}', [DrinkController::class, 'patch']);
+Route::post('/drinks/delete/{drink}', [DrinkController::class, 'delete']);
 
 // Auth routes
 Route::get('/login', [AuthController::class, 'login'])->name('login');

@@ -26,6 +26,9 @@
                     </li>
                     @if(Auth::check())
                         <li class="nav-item">
+                            <a class="nav-link" href="/drinks">Drinks</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="/countries">Countries</a>
                         </li>
                         <li class="nav-item">
